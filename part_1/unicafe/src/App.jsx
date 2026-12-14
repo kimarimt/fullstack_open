@@ -6,9 +6,28 @@ const App = () => {
   const [bad, setBad] = useState(0)
 
   return (
-    <div>
-      code here
-    </div>
+    <>
+      <div>
+        <h2>Give Feedback</h2>
+        <button onClick={() => setGood(good + 1)}>
+          Good
+        </button>
+        <button onClick={() => setNeutral(neutral + 1)}>
+          Neutral
+        </button>
+        <button onClick={() => setBad(bad + 1)}>
+          Bad
+        </button>
+      </div>
+      <div>
+        <h2>Statistics</h2>
+        <p>
+          good {good}<br />
+          neutral {neutral}<br />
+          bad {bad}<br />
+        </p>
+      </div>
+    </>
   )
 }
 
