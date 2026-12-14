@@ -1,4 +1,4 @@
-const Part = ({ activity, exercises }) => 
-  <p>{activity} {exercises}</p>
+const Part = ({ name, exercises }) => 
+  <p>{name} {exercises}</p>
 
 export default Part
