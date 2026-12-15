@@ -5,6 +5,10 @@ const App = () => {
   const [neutral, setNeutral] = useState(0)
   const [bad, setBad] = useState(0)
 
+  const totalReviews = good + neutral + bad
+  const avgPercentage = ((good - bad) / totalReviews).toFixed(2)
+  const positiveReviewPercentage = (good / totalReviews).toFixed(2) * 100
+
   return (
     <>
       <div>
@@ -25,6 +29,9 @@ const App = () => {
           good {good}<br />
           neutral {neutral}<br />
           bad {bad}<br />
+          all {totalReviews} <br />
+          average {avgPercentage} <br />
+          positive {positiveReviewPercentage}%
         </p>
       </div>
     </>
