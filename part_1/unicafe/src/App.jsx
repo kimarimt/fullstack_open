@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import Statistics from '../components/Statistics'
+import Button from './components/Button'
+import Statistics from './components/Statistics'
 
 const App = () => {
   const [good, setGood] = useState(0)
@@ -10,15 +11,18 @@ const App = () => {
     <>
       <div>
         <h2>Give Feedback</h2>
-        <button onClick={() => setGood(good + 1)}>
-          Good
-        </button>
-        <button onClick={() => setNeutral(neutral + 1)}>
-          Neutral
-        </button>
-        <button onClick={() => setBad(bad + 1)}>
-          Bad
-        </button>
+        <Button 
+          text='Good' 
+          onClick={() => setGood(good + 1)} 
+        />
+        <Button 
+          text='Neutral' 
+          onClick={() => setNeutral(neutral + 1)} 
+        />
+        <Button 
+          text='Bad' 
+          onClick={() => setBad(bad + 1)} 
+        />
       </div>
       <div>
         <h2>Statistics</h2>
