@@ -6,14 +6,16 @@ const Statistics = ({ good, neutral, bad }) => {
   const positiveReviews = (good / totalReviews).toFixed(2) * 100
 
   return (
-    <>
-      <StatisticLine text='good' value={good} />
-      <StatisticLine text='neutral' value={neutral} />
-      <StatisticLine text='bad' value={bad} />
-      <StatisticLine text='all' value={totalReviews} />
-      <StatisticLine text='average' value={avgReviews} />
-      <StatisticLine text='positive' value={positiveReviews} />
-    </>
+    <table>
+      <tbody>
+        <StatisticLine text='good' value={good} />
+        <StatisticLine text='neutral' value={neutral} />
+        <StatisticLine text='bad' value={bad} />
+        <StatisticLine text='all' value={totalReviews} />
+        <StatisticLine text='average' value={avgReviews} />
+        <StatisticLine text='positive' value={positiveReviews} />
+      </tbody>
+    </table>
   )
 }
 
