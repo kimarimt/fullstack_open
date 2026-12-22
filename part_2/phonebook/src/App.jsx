@@ -6,19 +6,31 @@ const App = () => {
   ])
   const [contactName, setContactName] = useState('')
 
+  const addContact = (event) => {
+    event.preventDefault()
+
+    const newContact = {
+      name: contactName
+    }
+    const updatedContacts = [...contacts, newContact]
+    setContacts(updatedContacts)
+    setContactName('')
+  }
+
   return (
     <>
       <div>
         <h2>Phonebook</h2>
-        <form>
+        <form onSubmit={addContact}>
           <div>
             <label htmlFor='contactName'>
               Name:
             </label>
             <input 
               type='text' 
-              name='contactName' 
-              id='contactName' 
+              id='contactName'
+              value={contactName}
+              onChange={(event) => setContactName(event.target.value)}
             />
           </div>
           <div>
@@ -28,6 +40,9 @@ const App = () => {
       </div>
       <div>
         <h2>Numbers</h2>
+        {contacts.map(contact => 
+          <p key={contact.name}>{contact.name}</p>)
+        }
       </div>
     </>
   )
