@@ -1,6 +1,12 @@
 const Total = ({ parts }) => {
-  const total = parts[0].exercises + parts[1].exercises + parts[2].exercises
-  return <p>Number of exercises {total}</p>
+  const total = parts
+    .reduce((prev, curr) => prev + curr.exercises, 0)
+  
+  return (
+    <p>
+      <strong>Total of {total} exercises</strong>
+    </p>
+  )
 }
 
 export default Total
