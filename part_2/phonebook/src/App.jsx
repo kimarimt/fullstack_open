@@ -8,11 +8,17 @@ const App = () => {
 
   const addContact = (event) => {
     event.preventDefault()
+    
+    if (contacts.find(contact => contact.name === contactName)) {
+      alert(`${contactName} is already in your contacts`)
+      return
+    }
 
     const newContact = {
       name: contactName
     }
     const updatedContacts = [...contacts, newContact]
+
     setContacts(updatedContacts)
     setContactName('')
   }
