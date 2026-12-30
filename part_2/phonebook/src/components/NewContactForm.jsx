@@ -4,10 +4,10 @@ const NewContactForm = ({ addContact }) => {
   const [contactName, setContactName] = useState('')
   const [contactNumber, setContactNumber] = useState('')
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
 
-    const success = addContact(contactName, contactNumber)
+    const success = await addContact(contactName, contactNumber)
     if (success) {
       setContactName('')
       setContactNumber('')

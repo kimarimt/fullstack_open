@@ -22,19 +22,19 @@ const App = () => {
       contact.name.toLowerCase().includes(searchQuery.toLowerCase())
     )
   
-  const addContact = (newName, newPhoneNumber) => {
+  const addContact = async (newName, newPhoneNumber) => {
     if (contacts.find(contact => contact.name === newName)) {
       alert(`${newName} is already in your contacts`)
       return false
     }
 
     const newContact = {
-      id: contacts.length + 1,
       name: newName,
       phoneNumber: newPhoneNumber
     }
     
-    setContacts([...contacts, newContact])
+    const savedContact = await contactService.addContact(newContact)
+    setContacts([...contacts, savedContact])
     return true
   }
 
