@@ -38,6 +38,20 @@ const App = () => {
     return true
   }
 
+  const handleDelete = async (contactId) => {
+    const existingContact = contacts.find(contact => contact.id === contactId)
+    if (!existingContact) {
+      alert('contact not found!')
+      return
+    }
+
+    if (window.confirm(`Delete ${existingContact.name}`)) {
+      await contactService.deleteContact(existingContact.id)
+      setContacts(contacts.filter(contact => contact.id !== contactId))
+
+    }
+  }
+
   return (
     <>
       { matches && (
@@ -50,7 +64,10 @@ const App = () => {
           <h2>Add New Contact</h2>
           <NewContactForm addContact={addContact} />
           <h2>Contacts</h2>
-          <Contacts contacts={matches} />
+          <Contacts 
+            contacts={matches} 
+            onClick={handleDelete}
+          />
         </>   
       )}    
     </>

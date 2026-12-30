@@ -12,7 +12,12 @@ const getContacts = async () => {
   return response.data
 }
 
+const deleteContact = async (contactId) => {
+  await axios.delete(`${baseUrl}/${contactId}`)
+}
+
 export default {
   addContact,
-  getContacts
+  getContacts,
+  deleteContact
 }

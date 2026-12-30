@@ -1,21 +1,6 @@
 {
   "contacts": [
     {
-      "id": "1",
-      "name": "Arto Hellas",
-      "phoneNumber": "354-756-4312"
-    },
-    {
-      "id": "2",
-      "name": "Ada Lovelace",
-      "phoneNumber": "423-567-2314"
-    },
-    {
-      "id": "3",
-      "name": "Dan Abramov",
-      "phoneNumber": "786-546-1256"
-    },
-    {
       "id": "4",
       "name": "Mary Poppendieck",
       "phoneNumber": "647-324-1243"
