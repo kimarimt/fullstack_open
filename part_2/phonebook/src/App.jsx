@@ -23,9 +23,12 @@ const App = () => {
     )
   
   const addContact = async (newName, newPhoneNumber) => {
-    if (contacts.find(contact => contact.name === newName)) {
-      alert(`${newName} is already in your contacts`)
-      return false
+    const existingContact = contacts
+      .find(contact => contact.name === newName)
+
+    if (existingContact) {
+      await editContact(existingContact, newPhoneNumber)
+      return
     }
 
     const newContact = {
@@ -35,10 +38,22 @@ const App = () => {
     
     const savedContact = await contactService.addContact(newContact)
     setContacts([...contacts, savedContact])
-    return true
   }
 
-  const handleDelete = async (contactId) => {
+  const editContact = async (existingContact, newPhoneNumber) => {
+    if (window.confirm(`${existingContact.name} is already in your contacts. Would you like to update their phone number?`)) {
+      const newContact = {
+        ...existingContact,
+        phoneNumber: newPhoneNumber
+      }
+
+      const updatedContact = await contactService.editContact(newContact.id, newContact)
+      setContacts(contacts
+        .map(contact => contact.id === updatedContact.id ? updatedContact : contact))
+    }
+  }
+
+  const deleteContact = async (contactId) => {
     const existingContact = contacts.find(contact => contact.id === contactId)
     if (!existingContact) {
       alert('contact not found!')
@@ -62,11 +77,13 @@ const App = () => {
             onChange={(event) => setSearchQuery(event.target.value)}
           />
           <h2>Add New Contact</h2>
-          <NewContactForm addContact={addContact} />
+          <NewContactForm 
+            addContact={addContact} 
+          />
           <h2>Contacts</h2>
           <Contacts 
             contacts={matches} 
-            onClick={handleDelete}
+            onClick={deleteContact}
           />
         </>   
       )}    

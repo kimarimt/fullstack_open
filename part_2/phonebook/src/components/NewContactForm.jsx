@@ -6,12 +6,9 @@ const NewContactForm = ({ addContact }) => {
 
   const handleSubmit = async (event) => {
     event.preventDefault()
-
-    const success = await addContact(contactName, contactNumber)
-    if (success) {
-      setContactName('')
-      setContactNumber('')
-    }
+    await addContact(contactName, contactNumber)
+    setContactName('')
+    setContactNumber('')
   }
 
   return (
