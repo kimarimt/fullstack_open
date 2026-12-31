@@ -9,11 +9,6 @@
       "id": "4qtLRadT79A",
       "name": "Ada Wong",
       "phoneNumber": "213-564-8709"
-    },
-    {
-      "name": "Leon Kennedy",
-      "phoneNumber": "213-465-3324",
-      "id": "LhHIWlK1ExY"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

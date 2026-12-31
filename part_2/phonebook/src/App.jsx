@@ -70,9 +70,15 @@ const App = () => {
     }
 
     if (window.confirm(`Delete ${existingContact.name}`)) {
-      await contactService.deleteContact(existingContact.id)
-      setContacts(contacts.filter(contact => contact.id !== contactId))
-
+      try {
+        await contactService.deleteContact(existingContact.id)
+        setContacts(contacts.filter(contact => contact.id !== contactId))
+      } catch (err) {
+        if (err.status === 404) {
+          const message = `${existingContact.name} not found in your contacts`
+          toggleNotification(message, 'red')
+        }
+      }
     }
   }
 
