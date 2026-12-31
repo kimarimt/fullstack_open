@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import Alert from './components/Alert'
 import Contacts from './components/Contacts'
 import Filter from './components/Filter'
 import NewContactForm from './components/NewContactForm'
@@ -7,6 +8,8 @@ import contactService from './services/contact'
 const App = () => {
   const [contacts, setContacts] = useState(null)
   const [searchQuery, setSearchQuery] = useState('')
+  const [color, setColor] = useState('')
+  const [message, setMessage] = useState('')
 
   useEffect(() => {
     const fetchContacts = async () => {
@@ -37,6 +40,9 @@ const App = () => {
     }
     
     const savedContact = await contactService.addContact(newContact)
+    const message = `${savedContact.name} added to your contacts`
+
+    toggleNotification(message)
     setContacts([...contacts, savedContact])
   }
 
@@ -48,6 +54,9 @@ const App = () => {
       }
 
       const updatedContact = await contactService.editContact(newContact.id, newContact)
+      const message = `Updated ${updatedContact.name}'s number`
+
+      toggleNotification(message)
       setContacts(contacts
         .map(contact => contact.id === updatedContact.id ? updatedContact : contact))
     }
@@ -67,11 +76,27 @@ const App = () => {
     }
   }
 
+  const toggleNotification = (message, alertColor='green') => {
+    setMessage(message)
+    setColor(alertColor)
+    
+    setTimeout(() => {
+      setMessage('')
+      setColor('')
+    }, 2000)
+  }
+
   return (
     <>
       { matches && (
         <>
           <h1>Phonebook</h1>
+          { message && color && (
+            <Alert 
+              message={message}
+              color={color}
+            />
+          )}
           <Filter 
             searchQuery={searchQuery}
             onChange={(event) => setSearchQuery(event.target.value)}
