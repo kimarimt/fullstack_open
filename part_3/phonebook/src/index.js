@@ -26,6 +26,13 @@ const contacts = [
   },
 ]
 
+app.get('/info', (req, res) => {
+  res.send(`
+Phonebook has info for ${contacts.length} people
+${new Date().toString()}
+`)
+})
+
 app.get('/api/contacts', (req, res) => {
   res.json(contacts)
 })
