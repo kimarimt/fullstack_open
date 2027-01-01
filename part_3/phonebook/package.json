@@ -1,17 +1,11 @@
 {
-  "name": "phonebook",
+  "name": "phonebook-full",
   "version": "1.0.0",
-  "description": "Phonebook Express backend",
-  "main": "src/index.js",
+  "description": "Fullstack Phonebook application",
+  "main": "index.js",
   "scripts": {
-    "dev": "node --watch src/index.js",
-    "start": "node src/index.js"
   },
   "author": "Alec German <kimarimt@protonmail.com>",
   "license": "MIT",
-  "type": "module",
-  "dependencies": {
-    "express": "^5.3.0",
-    "morgan": "^1.12.1"
-  }
+  "type": "module"
 }
