@@ -3,7 +3,7 @@ import express from 'express'
 const port = 3001
 const app = express()
 
-const contacts = [
+let contacts = [
   {
     id: '1',
     name: 'Arto Hellas',
@@ -45,6 +45,17 @@ app.get('/api/contacts/:id', (req, res) => {
   }
 
   res.json(existingContact)
+})
+
+app.delete('/api/contacts/:id', (req, res) => {
+  const contactId = req.params.id
+  const existingContact = contacts.find(contact => contact.id === contactId)
+  if (!existingContact) {
+    return res.status(404).send(`Contact with id ${contactId} not found`)
+  }
+
+  contacts = contacts.filter(contact => contact.id !== contactId)
+  res.status(204).end()
 })
 
 app.listen(port, () => {
