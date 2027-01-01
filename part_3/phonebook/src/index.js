@@ -1,9 +1,11 @@
 import express from 'express'
+import morgan from 'morgan'
 
 const port = 3001
 const app = express()
 
 app.use(express.json())
+app.use(morgan('tiny'))
 
 let contacts = [
   {
