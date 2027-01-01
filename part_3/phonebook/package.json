@@ -4,8 +4,12 @@
   "description": "Fullstack Phonebook application",
   "main": "index.js",
   "scripts": {
+    "dev": "concurrently \"cd client && npm run dev\" \"cd server && npm run dev\""
   },
   "author": "Alec German <kimarimt@protonmail.com>",
   "license": "MIT",
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
 }

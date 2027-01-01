@@ -1,10 +1,12 @@
 import express from 'express'
 import morgan from 'morgan'
+import cors from 'cors'
 
 const port = 3001
 const app = express()
 
 app.use(express.json())
+app.use(cors())
 
 morgan.token('body', (req, res) => {
   return JSON.stringify(req.body)
