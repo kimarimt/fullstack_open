@@ -3,6 +3,8 @@ import express from 'express'
 const port = 3001
 const app = express()
 
+app.use(express.json())
+
 let contacts = [
   {
     id: '1',
@@ -26,11 +28,31 @@ let contacts = [
   },
 ]
 
+const generateId = () => {
+  const maxId = contacts.length > 0 
+    ? Math.max(...contacts.map(c => Number(c.id)))
+    : 0
+
+  return String(maxId + 1)
+}
+
 app.get('/info', (req, res) => {
   res.send(`
 Phonebook has info for ${contacts.length} people
 ${new Date().toString()}
 `)
+})
+
+app.post('/api/contacts', (req, res) => {
+  const { name, phoneNumber } = req.body
+  const contact = {
+    id: generateId(),
+    name,
+    phoneNumber
+  }
+
+  contacts = contacts.concat(contact)
+  res.status(201).json(contact)
 })
 
 app.get('/api/contacts', (req, res) => {
