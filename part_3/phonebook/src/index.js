@@ -45,6 +45,18 @@ ${new Date().toString()}
 
 app.post('/api/contacts', (req, res) => {
   const { name, phoneNumber } = req.body
+  if (!name) {
+    return res.status(400).json({ error: 'contact name is missing' })
+  }
+
+  if (!phoneNumber) {
+    return res.status(400).json({ error: 'contact phone number is missing' })
+  }
+
+  if (contacts.find(c => c.name === name)) {
+    return res.status(400).json({ error: 'contact name must be unique' })
+  }
+
   const contact = {
     id: generateId(),
     name,
