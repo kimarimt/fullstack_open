@@ -4,6 +4,8 @@
   "description": "Fullstack Phonebook application",
   "main": "index.js",
   "scripts": {
+    "build:ui": "cd server && rm -rf dist && cd ../client && npm run build && cp -r dist ../server",
+    "deploy:full": "npm run build:ui && cd server && npm run deploy",
     "dev": "concurrently \"cd client && npm run dev\" \"cd server && npm run dev\""
   },
   "author": "Alec German <kimarimt@protonmail.com>",
